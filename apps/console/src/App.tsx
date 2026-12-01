@@ -819,7 +819,7 @@ function Terms() {
     <section>
       <h2>Terms of use</h2>
       <p>Adversa tests only AI systems you own or are authorized to test. You must not point it at a system you are not allowed to assess. The hosted demo accepts only its own demo targets.</p>
-      <p>Results are assessments, not a certification, and not permission to attack anyone. You are responsible for the invite you use and for the people you add to a workspace.</p>
+      <p>Results are assessments, not a certification, and not permission to attack anyone. You are responsible for your account and for the people you add to a workspace.</p>
       <p>These terms are offered by Ramprakash Kalyanaraman. Questions go to {CONTACT_EMAIL || "<CONTACT_EMAIL>"}. The service can suspend an account that tries to register an unauthorized target or that exceeds its token budget.</p>
     </section>
   );

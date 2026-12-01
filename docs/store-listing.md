@@ -54,7 +54,6 @@ Create the reviewer account on https://adversa-eight.vercel.app at submission ti
 
 - Email: `<REVIEWER_EMAIL>`
 - Password: `<REVIEWER_PASSWORD>`
-- Invite code: `<INVITE_CODE>`
 
 The account should already contain the Northwind demo targets and one completed Harbor Desk run so the reviewer can open a finding without registering an external system.
 

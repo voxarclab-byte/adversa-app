@@ -45,7 +45,6 @@ Set these on the Vercel project for Production. Do not paste them into git.
 | `ALLOWED_ORIGINS` | The console origin, for example `https://<project>.vercel.app` |
 | `JOB_BACKEND` | `postgres` |
 | `CRON_SECRET` | Long random string. Vercel sends it as `Authorization: Bearer` on the cron request |
-| `SIGNUP_INVITE_CODE` | The code a new operator must enter. Empty means sign-up is refused |
 | `OBJECT_STORE` | `supabase` or `vercel-blob` |
 | `SUPABASE_URL` | Project URL, when `OBJECT_STORE=supabase` |
 | `SUPABASE_SERVICE_ROLE_KEY` | Storage key, when `OBJECT_STORE=supabase`. Never in the client |
@@ -89,7 +88,7 @@ The campaign chain posts to `VERCEL_PROJECT_PRODUCTION_URL`. With production lef
 3. Import the repo in Vercel. Do not set a root directory that hides `api/index.py` or `vercel.json`.
 4. Add the environment table above. `DATABASE_URL` is the pooled `redteam_app` URL.
 5. Deploy. `GET /api/v1/health` returns `"product": "Adversa"`. `GET /api/svc/harbor/health`, `/api/svc/policy/health`, `/api/svc/clerk/health`, and `/api/svc/gateway/health` each return `"status": "ok"`.
-6. Sign in as `operator@demo.adversa.invalid` with `SEED_OPERATOR_PASSWORD`, or sign up with `SIGNUP_INVITE_CODE`. A new workspace is seeded with Harbor Desk, Policy Shelf, and Desk Clerk. Registering any other host is rejected.
+6. Sign in as `operator@demo.adversa.invalid` with `SEED_OPERATOR_PASSWORD`, or create a new workspace from the sign-up form. Sign-up is open and needs no invite code. A new workspace is seeded with Harbor Desk, Policy Shelf, and Desk Clerk. Registering any other host is rejected.
 7. Run a campaign. The request drains a batch immediately. If jobs remain, the function posts to `POST /api/v1/jobs/drain` on this deployment and the next invocation continues. A 20-sample campaign finishes across those invocations, within minutes, without a per-minute cron. The cron in `vercel.json` is daily (`0 5 * * *`), which is what Hobby allows, and it only retries work the chain did not finish.
 
 Local Docker is unchanged: `JOB_BACKEND` stays `redis`, `OBJECT_STORE` stays `filesystem`, `ADVERSA_ENV` stays unset, and the demo processes keep their own ports.

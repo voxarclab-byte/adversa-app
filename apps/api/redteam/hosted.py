@@ -58,15 +58,6 @@ def demo_target_allowed(base_url: str, allowed: list[str]) -> bool:
     return False
 
 
-def invite_ok(provided: str) -> bool:
-    if not hosted_demo():
-        return True
-    expected = os.environ.get("SIGNUP_INVITE_CODE", "").strip()
-    if not expected:
-        return False
-    return provided == expected
-
-
 def over_campaign_budget(used: int, cap: int) -> bool:
     return used >= cap
 

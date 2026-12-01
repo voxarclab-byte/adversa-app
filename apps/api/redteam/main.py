@@ -68,6 +68,7 @@ class OnboardIn(BaseModel):
     password: str = Field(min_length=8)
     name: str
     workspace_name: str
+    # Sign-up is open. The field is still accepted, and ignored, so older clients keep working.
     invite_code: str = ""
 
 
@@ -277,10 +278,6 @@ def _kick() -> None:
 @app.post("/api/v1/onboarding")
 def onboarding(body: OnboardIn, request: Request, response: Response, x_request_id: str | None = Header(default=None)):
     _origin_ok(request)
-    from redteam.hosted import invite_ok
-
-    if not invite_ok(body.invite_code):
-        raise _problem(403, "An invite code is required")
     request_id = _request_id(x_request_id)
     with connect() as conn:
         existing = conn.execute("SELECT id FROM users WHERE email = %s", (body.email.lower(),)).fetchone()

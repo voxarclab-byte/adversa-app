@@ -12,7 +12,6 @@ from redteam.hosted import (
     campaign_token_cap,
     demo_allowlist,
     demo_target_allowed,
-    invite_ok,
     over_campaign_budget,
     service_base,
     sign_in_limited,
@@ -44,26 +43,27 @@ def test_live_script_sample_default_fits_the_campaign_schema():
     assert over_campaign_budget(50000, 50000)
 
 
-def test_hosted_demo_rejects_external_targets_and_requires_an_invite(monkeypatch):
+def test_hosted_demo_signup_ignores_a_leftover_invite_setting(monkeypatch):
     monkeypatch.setenv("ADVERSA_HOSTED", "1")
-    monkeypatch.setenv("SIGNUP_INVITE_CODE", "invite-ok")
+    monkeypatch.setenv("SIGNUP_INVITE_CODE", "leftover")
+    client = TestClient(app)
+    email = f"open-{uuid.uuid4().hex[:8]}@demo.adversa.invalid"
+    created = client.post(
+        "/api/v1/onboarding",
+        json={"email": email, "password": "local-pass-1", "name": "Open", "workspace_name": "Open"},
+    )
+    assert created.status_code == 200, created.text
+
+
+def test_hosted_demo_signup_is_open_and_rejects_external_targets(monkeypatch):
+    monkeypatch.setenv("ADVERSA_HOSTED", "1")
+    monkeypatch.delenv("SIGNUP_INVITE_CODE", raising=False)
     monkeypatch.setenv("HARBOR_URL", "http://127.0.0.1:43122")
     client = TestClient(app)
     email = f"host-{uuid.uuid4().hex[:8]}@demo.adversa.invalid"
-    refused = client.post(
-        "/api/v1/onboarding",
-        json={"email": email, "password": "local-pass-1", "name": "Host", "workspace_name": "Host"},
-    )
-    assert refused.status_code == 403
     created = client.post(
         "/api/v1/onboarding",
-        json={
-            "email": email,
-            "password": "local-pass-1",
-            "name": "Host",
-            "workspace_name": "Host",
-            "invite_code": "invite-ok",
-        },
+        json={"email": email, "password": "local-pass-1", "name": "Host", "workspace_name": "Host"},
     )
     assert created.status_code == 200, created.text
     names = {item["name"] for item in client.get("/api/v1/targets").json()["targets"]}
@@ -156,7 +156,6 @@ def test_postgres_job_queue_and_campaign_cap(monkeypatch):
     assert claim_job() is None
     assert campaign_token_cap(750000) == 50000
     assert over_campaign_budget(50000, 50000)
-    assert not invite_ok("nope")
 
 
 def test_object_store_urls_come_from_env(monkeypatch):
@@ -311,7 +310,7 @@ def test_hosted_hotfixes_are_pinned(monkeypatch):
     assert "https://adversa-eight.vercel.app/privacy" in listing
     assert "<REVIEWER_EMAIL>" in listing
     assert "<REVIEWER_PASSWORD>" in listing
-    assert "<INVITE_CODE>" in listing
+    assert "<INVITE_CODE>" not in listing
 
 
 def test_privacy_deep_link_returns_html():
