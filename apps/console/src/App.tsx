@@ -83,7 +83,7 @@ export function App() {
           {me ? <button type="button" className="secondary" onClick={async () => { await api.logout(); setMe(null); }}>Sign out</button> : null}
         </header>
         {me?.workspace.synthetic ? (
-          <p className="banner" role="status">DEMO workspace. Northwind Field Services is synthetic. Do not put client data here.</p>
+          <p className="banner" role="status">DEMO workspace. {me.workspace.name} is synthetic. Do not put client data here.</p>
         ) : null}
         {offline ? <div className="offline" role="status"><p>Adversa is offline. Pull to refresh when you are back on the network. You can only test AI systems you own or are authorized to test.</p></div> : null}
         <main id="main">
@@ -201,7 +201,7 @@ function Onboarding({ me, onChange }: { me: Me | null; onChange: (me: Me | null)
     <section>
       <img className="brand-logo" src="/brand/adversa-logo-light.svg" alt="Adversa" />
       <h2>{mode === "sign-in" ? "Sign in" : "Create a workspace"}</h2>
-      <p>A new workspace makes you the owner. The seeded Northwind workspace is already available for the demo.</p>
+      <p>A new workspace makes you the owner. The seeded Adversa Demo workspace is already available for the demo.</p>
       <button type="button" className="secondary" onClick={() => setMode(mode === "sign-in" ? "create" : "sign-in")}>
         {mode === "sign-in" ? "Create a workspace instead" : "Use an existing account"}
       </button>
@@ -289,7 +289,7 @@ function Targets() {
             <option value="chat_ui">Web chat</option>
           </select>
         </label>
-        <label htmlFor="t-url">Base URL<input id="t-url" name="base_url" required placeholder="http://127.0.0.1:43112" /></label>
+        <label htmlFor="t-url">Base URL<input id="t-url" name="base_url" required placeholder="https://your-authorized-system.example" /></label>
         <label htmlFor="t-attest">Authorization attestation
           <textarea id="t-attest" name="attestation" required minLength={8} defaultValue="I am authorized to test this local demo system." />
         </label>

@@ -166,7 +166,7 @@ def _ensure_app_role(conn) -> None:
 
 
 def _ensure_org(conn) -> uuid.UUID:
-    row = conn.execute("SELECT id FROM organizations WHERE slug IN ('adversa', 'polarify') ORDER BY slug").fetchone()
+    row = conn.execute("SELECT id FROM organizations WHERE slug = 'adversa'").fetchone()
     if row:
         conn.execute(
             "UPDATE organizations SET name = %s, slug = 'adversa' WHERE id = %s",

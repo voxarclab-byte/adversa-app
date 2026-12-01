@@ -11,7 +11,7 @@ const signedIn: Me = {
   roles: ["owner"],
   workspace: {
     id: "ws-1",
-    name: "Northwind Field Services",
+    name: "Adversa Demo",
     synthetic: true,
     residency: "canada",
     retention_days: 90,
@@ -29,7 +29,7 @@ test("App renders loading, then signed out, then signed in", async () => {
   );
   vi.spyOn(api, "dashboard").mockResolvedValue({
     judge_label: "Fixture judge",
-    workspace_name: "Northwind Field Services",
+    workspace_name: "Adversa Demo",
     quality_mode: "max_quality",
     cheap_tier: "off",
     targets: 3,
